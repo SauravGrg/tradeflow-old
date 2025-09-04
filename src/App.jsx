@@ -1,59 +1,29 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { Routes, Route, Link } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import ProfilePage from "./pages/ProfilePage";
 
 function App() {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const stockList = ["AAPL", "GOOGL", "TSLA"];
-        const stockRequests = stockList.map((stock) =>
-          axios.get(
-            `https://finnhub.io/api/v1/quote?symbol=${stock}&token=d2p7f6hr01qnhrapugp0d2p7f6hr01qnhrapugpg`
-          )
-        );
-        const responses = await Promise.all(stockRequests);
-        const result = {};
-        stockList.forEach((symbol, index) => {
-          result[symbol] = responses[index].data;
-        });
-        setData(result);
-        console.log("hello");
-      } catch (error) {
-        console.log(error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, []);
-
-  if (loading) {
-    return <p>Loading....</p>;
-  }
-
   return (
-    <div>
-      <div>
-        <table>
-          <tr>
-            <th>Symbols</th>
-            <th>Prices</th>
-          </tr>
-        </table>
-        {Object.entries(data).map(([symbol, stockData]) => (
-          <table>
-            <tr>
-              <td>{symbol}</td>
-              <td>${stockData.c.toFixed(2)}</td>
-            </tr>
-          </table>
-        ))}
-      </div>
-    </div>
+    <>
+      <nav>
+        <ul>
+          <li>
+            <Link to="/home">Home</Link>
+          </li>
+          <li>
+            <Link to="/profile">Profile</Link>
+          </li>
+        </ul>
+      </nav>
+
+      <Routes>
+        <Route path="/home" element={<HomePage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route />
+      </Routes>
+    </>
   );
 }
 
