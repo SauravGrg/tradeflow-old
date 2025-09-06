@@ -1,0 +1,11 @@
+.gridContainer {
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  gap: 10px;
+}
+
+.navBar {
+  background-color: blue;
+  list-style: none;
+  padding: 15px;
+}
