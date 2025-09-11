@@ -1,6 +1,7 @@
 import { Routes, Route, Link } from "react-router-dom";
 import HomePage from "./pages/HomePage";
 import ProfilePage from "./pages/ProfilePage";
+import TradeControls from "./components/TradeControls";
 import "./App.css";
 
 function App() {
@@ -24,6 +25,10 @@ function App() {
             <Route path="/profile" element={<ProfilePage />} />
             <Route />
           </Routes>
+        </div>
+
+        <div>
+          <TradeControls />
         </div>
       </div>
     </>

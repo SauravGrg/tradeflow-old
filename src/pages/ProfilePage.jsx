@@ -1,4 +1,5 @@
 import React, { useState, useEffect, use } from "react";
+import HomePage from "./HomePage";
 
 function ProfilePage() {
   const [ownStocksPrices, setownStocksPrices] = useState([]);

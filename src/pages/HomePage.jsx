@@ -39,20 +39,22 @@ function HomePage() {
     <>
       <div>
         <div>
-          <table>
-            <tr>
-              <th>Symbols</th>
-              <th>Prices</th>
-            </tr>
-          </table>
-          {Object.entries(data).map(([symbol, stockData]) => (
-            <table>
+          <table className="nav">
+            <thead>
               <tr>
-                <td>{symbol}</td>
-                <td>${stockData.c.toFixed(2)}</td>
+                <th>Symbols</th>
+                <th>Prices</th>
               </tr>
-            </table>
-          ))}
+            </thead>
+            <tbody>
+              {Object.entries(data).map(([symbol, stockData]) => (
+                <tr key={symbol}>
+                  <td>{symbol}</td>
+                  <td>${stockData.c.toFixed(2)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
       <h1>Home Page</h1>
