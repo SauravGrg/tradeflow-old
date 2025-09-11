@@ -20,7 +20,7 @@ function TradeControls() {
 
     setInitialBalance(afterPurchasePrice);
 
-    console.log("Purchased Stocks: ", buyQty, "stocks");
+    console.log("Purchased Stocks: ", buyQty);
     console.log("Per each stock: $", userInputPrice);
     console.log("Total amount: $", buyPrice);
   };
@@ -32,7 +32,7 @@ function TradeControls() {
 
     setInitialBalance(afterSellPrice);
 
-    console.log("Sold Stocks:", sellQty, "stocks");
+    console.log("Sold Stocks:", sellQty);
     console.log("Per each stock: $", userInputPrice);
     console.log("Total amount: $", sellPrice);
   };
