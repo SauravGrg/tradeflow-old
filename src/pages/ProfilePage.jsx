@@ -41,6 +41,10 @@ function ProfilePage() {
     setProfitLossData(calculateProfitLoss);
   }, [ownStocksPrices, currentStockPrices]);
 
+  /**
+   * Function to calucate the individual total price of the stocks
+   * And also calculate the total amount of all the stocks we owned
+   */
   function currentValue(stockList) {
     if (!stockList || !Array.isArray(stockList)) {
       console.log("StockList is empty");
